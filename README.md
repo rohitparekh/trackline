@@ -1,21 +1,53 @@
 # Trackline: a client project tracker
 
-A small full-stack app where a team manages client projects and the tasks inside them. All names and projects in it are invented sample data.
+Trackline is a small full-stack web app where a team manages client projects and the tasks inside them. It shows what is done, what is in progress and what is late. All names and projects in it are invented sample data.
 
-![Dashboard with task counts by status and overdue tasks](docs/dashboard.png)
+![Dashboard with task counts, overall progress and overdue tasks](docs/dashboard.png)
 
-![Project page with search, filters and tasks](docs/project.png)
+![Project page with progress, search, filters and tasks](docs/project.png)
 
 **Live demo:** not deployed yet.
 
-## What it does
+## Features
+
+### Accounts and roles
 
 - Sign up, log in and log out. New accounts are always members.
-- Admins create, edit and delete every project and choose who is assigned.
-- Members see and edit only the projects they are assigned to, and manage the tasks in them.
-- Tasks have a status, a due date and an assignee.
-- Tasks can be searched by title and filtered by status and assignee.
-- The dashboard shows task counts by status and lists overdue tasks.
+- Permissions are checked on the server for every action.
+
+| | Admin | Member |
+|---|---|---|
+| See projects | All | Only assigned ones |
+| Create and delete projects | Yes | No |
+| Edit project name and description | Yes | Assigned projects |
+| Choose project members | Yes | No |
+| Create, edit and delete tasks | All projects | Assigned projects |
+
+### Dashboard
+
+- Counts of tasks that are to do, in progress, done and overdue.
+- One bar showing overall progress.
+- A list of overdue tasks with their project, assignee and due date.
+- The three newest projects.
+
+### Projects
+
+- A card for each project with its progress and members.
+- Create, view, edit and delete.
+- Removing a member also unassigns their tasks.
+
+### Tasks
+
+- Title, description, status, due date and assignee.
+- Change the status straight from the task list.
+- Search by title and filter by status and assignee. Filtered lists can be bookmarked.
+
+### Interface and input
+
+- Sidebar layout on wide screens and a top menu on phones.
+- Labelled form fields, keyboard focus styles and clear error messages.
+- Loading, empty and error states.
+- All input is validated on the server.
 
 ## Tech stack
 
@@ -23,7 +55,7 @@ Next.js (App Router), React, TypeScript in strict mode, PostgreSQL, Prisma, Bett
 
 ## Set up
 
-You need Node.js 22.12 or newer (an even-numbered release) and PostgreSQL.
+You need Node.js 22.12 or a later 22 release, or 24 or newer, and PostgreSQL.
 
 ```bash
 npm install
