@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-familjen), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-ink: #10271f;
+  --color-muted: #55685f;
+  --color-line: #e0e7e1;
+  --color-field: #7a8f87;
+  --color-surface: #f3f6f2;
+  --color-card: #ffffff;
+  --color-signal: #f6c945;
+  --color-signal-soft: #fdf2c9;
+  --color-pine: #176b53;
+  --color-pine-soft: #dbf0e6;
+  --color-danger: #a8281c;
+  --color-danger-soft: #fce8e4;
+
+  --shadow-card: 0 1px 2px rgb(16 39 31 / 0.05), 0 10px 30px -18px rgb(16 39 31 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(16 39 31 / 0.06), 0 22px 40px -20px rgb(16 39 31 / 0.35);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    background-image: radial-gradient(60rem 30rem at 100% -10%, var(--color-pine-soft), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  h1 {
+    @apply text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+  }
+
+  h2 {
+    @apply text-lg font-bold tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-pine);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card shadow-card;
+  }
+
+  .control {
+    @apply min-h-11 w-full rounded-xl border border-field/60 bg-card px-3.5 py-2 text-base text-ink transition-shadow hover:border-field focus:border-pine;
+  }
+
+  .control[aria-invalid="true"] {
+    @apply border-danger;
+  }
+
+  .progress {
+    @apply block h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-line;
+  }
+
+  .progress::-webkit-progress-bar {
+    @apply bg-line;
+  }
+
+  .progress::-webkit-progress-value {
+    @apply rounded-full bg-pine;
+  }
+
+  .progress::-moz-progress-bar {
+    @apply rounded-full bg-pine;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
